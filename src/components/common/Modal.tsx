@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+﻿import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -10,48 +10,50 @@ interface ModalProps {
 }
 
 export function Modal({ isOpen, onClose, title, subtitle, children }: ModalProps) {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || !isOpen) return;
+
+    const trigger = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
 
     return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
     };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  }, [isOpen]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
-        onClick={onClose}
-      />
-
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#121215] border border-zinc-700 shadow-2xl p-6 sm:p-8 z-10 my-8">
-        <div className="flex items-start justify-between border-b border-zinc-800 pb-5 mb-6">
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      className="case-dialog"
+    >
+      <div className="case-dialog-inner">
+        <div className="flex items-start justify-between gap-3 border-b border-line pb-5 mb-6">
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white font-syne">{title}</h3>
-            {subtitle && <p className="text-sm text-cyan-400 mt-1 font-mono">{subtitle}</p>}
+            <h3 id={titleId} className="text-xl sm:text-2xl font-extrabold text-ink font-display">{title}</h3>
+            {subtitle && <p className="text-sm text-muted mt-1">{subtitle}</p>}
           </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-            aria-label="Close modal"
-          >
-            <X className="w-5 h-5" />
+          <button type="button" onClick={onClose} className="icon-button" aria-label="Close case study">
+            <X size={19} aria-hidden="true" />
           </button>
         </div>
-
-        <div className="space-y-6 text-zinc-300">{children}</div>
+        <div className="space-y-6 text-copy">{children}</div>
       </div>
-    </div>
+    </dialog>
   );
 }

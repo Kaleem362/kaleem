@@ -1,0 +1,25 @@
+﻿@media (prefers-reduced-motion: no-preference) {
+  .hero-copy, .hero-visual { animation: hero-arrive 580ms cubic-bezier(.22, .65, .28, 1) both; }
+  .hero-visual { animation-delay: 85ms; }
+
+  [data-reveal="pending"] { opacity: 0; translate: 0 16px; }
+  [data-reveal="visible"] {
+    transition: opacity 460ms, translate 460ms cubic-bezier(.22, .65, .28, 1), border-color .2s;
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+  }
+  [data-reveal="pending"]:focus-within, .hero-copy:focus-within { opacity: 1; translate: none; animation: none; }
+
+  :is(.hero-actions a, .project-link) svg { transition: translate .22s; }
+  :is(.hero-actions a, .project-link):is(:hover, :focus-visible) svg { translate: 2px -2px; }
+  .hero-actions a:first-child:is(:hover, :focus-visible) svg { translate: 0 3px; }
+
+  @media (min-width: 1024px) {
+    .project-card:nth-of-type(2) { --reveal-delay: 60ms; }
+    .project-card:nth-of-type(3) { --reveal-delay: 120ms; }
+  }
+}
+
+@keyframes hero-arrive {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: none; }
+}

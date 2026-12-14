@@ -21,35 +21,35 @@ export function ProjectCaseStudyModal({ project, isOpen, onClose }: ProjectCaseS
       subtitle={project.subtitle}
     >
       {project.metrics && (
-        <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-zinc-900 border border-zinc-800 text-center font-mono">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-surface border border-line text-center font-mono">
           {project.metrics.map((m) => (
             <div key={m.label}>
-              <div className="text-cyan-400 text-base sm:text-lg font-bold">{m.value}</div>
-              <div className="text-[11px] text-zinc-400">{m.label}</div>
+              <div className="text-accent text-base sm:text-lg font-bold">{m.value}</div>
+              <div className="text-[11px] text-muted">{m.label}</div>
             </div>
           ))}
         </div>
       )}
 
       <div>
-        <h4 className="text-sm font-semibold text-white uppercase tracking-wider font-mono flex items-center gap-2 mb-2">
-          <Sparkles className="w-4 h-4 text-cyan-400" />
+        <h4 className="text-sm font-semibold text-ink uppercase tracking-wider font-mono flex items-center gap-2 mb-2">
+          <Sparkles className="w-4 h-4 text-accent" />
           The Problem & Motivation
         </h4>
-        <p className="text-sm text-zinc-300 leading-relaxed bg-zinc-900/50 p-4 rounded-xl border border-zinc-800">
+        <p className="text-sm text-copy leading-relaxed bg-surface p-4 rounded-xl border border-line">
           {project.problem}
         </p>
       </div>
 
       <div>
-        <h4 className="text-sm font-semibold text-white uppercase tracking-wider font-mono flex items-center gap-2 mb-2">
-          <Layers className="w-4 h-4 text-blue-400" />
+        <h4 className="text-sm font-semibold text-ink uppercase tracking-wider font-mono flex items-center gap-2 mb-2">
+          <Layers className="w-4 h-4 text-info" />
           System Architecture
         </h4>
-        <ul className="space-y-2 text-sm text-zinc-300">
+        <ul className="space-y-2 text-sm text-copy">
           {project.architecture.map((item, i) => (
             <li key={i} className="flex items-start gap-2">
-              <span className="text-cyan-400 mt-1">▹</span>
+              <span className="text-accent mt-1">▹</span>
               <span>{item}</span>
             </li>
           ))}
@@ -57,22 +57,22 @@ export function ProjectCaseStudyModal({ project, isOpen, onClose }: ProjectCaseS
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-2">
-          <h5 className="text-xs font-mono font-bold text-white flex items-center gap-1.5 uppercase">
-            <Server className="w-3.5 h-3.5 text-emerald-400" /> Backend Endpoints
+        <div className="p-4 rounded-xl bg-surface border border-line space-y-2">
+          <h5 className="text-xs font-mono font-bold text-ink flex items-center gap-1.5 uppercase">
+            <Server className="w-3.5 h-3.5 text-positive" /> Backend Endpoints
           </h5>
-          <ul className="space-y-1 text-xs font-mono text-zinc-400">
+          <ul className="space-y-1 text-xs font-mono text-muted">
             {project.backendDetails.endpoints.map((ep, i) => (
-              <li key={i} className="truncate">• {ep}</li>
+              <li key={i} className="wrap-anywhere">• {ep}</li>
             ))}
           </ul>
         </div>
 
-        <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-2">
-          <h5 className="text-xs font-mono font-bold text-white flex items-center gap-1.5 uppercase">
-            <Shield className="w-3.5 h-3.5 text-purple-400" /> Security & Defense
+        <div className="p-4 rounded-xl bg-surface border border-line space-y-2">
+          <h5 className="text-xs font-mono font-bold text-ink flex items-center gap-1.5 uppercase">
+            <Shield className="w-3.5 h-3.5 text-violet" /> Security & Defense
           </h5>
-          <ul className="space-y-1 text-xs font-mono text-zinc-400">
+          <ul className="space-y-1 text-xs font-mono text-muted">
             {project.backendDetails.security.map((sec, i) => (
               <li key={i}>• {sec}</li>
             ))}
@@ -80,34 +80,35 @@ export function ProjectCaseStudyModal({ project, isOpen, onClose }: ProjectCaseS
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-2">
-        <h5 className="text-xs font-mono font-bold text-white flex items-center gap-1.5 uppercase">
-          <Code className="w-3.5 h-3.5 text-cyan-400" /> Frontend State & Styling
+      <div className="p-4 rounded-xl bg-surface border border-line space-y-2">
+        <h5 className="text-xs font-mono font-bold text-ink flex items-center gap-1.5 uppercase">
+          <Code className="w-3.5 h-3.5 text-accent" /> Frontend State & Styling
         </h5>
-        <p className="text-xs text-zinc-300">
-          <strong className="text-zinc-100">State:</strong> {project.frontendDetails.stateManagement}
+        <p className="text-xs text-copy">
+          <strong className="text-ink">State:</strong> {project.frontendDetails.stateManagement}
         </p>
-        <p className="text-xs text-zinc-300">
-          <strong className="text-zinc-100">Styling:</strong> {project.frontendDetails.styling}
+        <p className="text-xs text-copy">
+          <strong className="text-ink">Styling:</strong> {project.frontendDetails.styling}
         </p>
       </div>
 
       <div>
-        <h4 className="text-sm font-semibold text-white uppercase tracking-wider font-mono flex items-center gap-2 mb-2">
-          <CheckCircle className="w-4 h-4 text-emerald-400" />
+        <h4 className="text-sm font-semibold text-ink uppercase tracking-wider font-mono flex items-center gap-2 mb-2">
+          <CheckCircle className="w-4 h-4 text-positive" />
           Key Technical Challenges Solved
         </h4>
-        <ul className="space-y-2 text-sm text-zinc-300">
+        <ul className="space-y-2 text-sm text-copy">
           {project.challenges.map((c, i) => (
-            <li key={i} className="flex items-start gap-2 bg-zinc-900/40 p-3 rounded-lg border border-zinc-800/80">
-              <span className="text-emerald-400 font-bold">✓</span>
+            <li key={i} className="flex items-start gap-2 bg-surface p-3 rounded-lg border border-line">
+              <span className="text-positive font-bold">✓</span>
               <span>{c}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="pt-4 border-t border-zinc-800 flex items-center justify-end gap-3">
+      {(project.githubUrl || project.liveUrl) && (
+        <div className="pt-4 border-t border-line flex flex-wrap items-center justify-end gap-3">
         {project.githubUrl && (
           <Button
             variant="secondary"
@@ -130,7 +131,8 @@ export function ProjectCaseStudyModal({ project, isOpen, onClose }: ProjectCaseS
             Live Demo
           </Button>
         )}
-      </div>
+        </div>
+      )}
     </Modal>
   );
 }

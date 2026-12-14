@@ -16,15 +16,11 @@ export function FeaturedProjects() {
   };
 
   return (
-    <section id="projects" className="py-24 bg-[#09090b] relative">
+    <section id="projects" className="content-section">
       <Container>
-        <SectionHeader
-          badge="Featured Portfolio"
-          title="Flagship Production Case Studies"
-          subtitle="Detailed architectures demonstrating full-stack MERN proficiency, security principles, and scalable system design."
-        />
+        <SectionHeader title="Selected work" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {projectsData.map((project) => (
             <ProjectCard
               key={project.id}

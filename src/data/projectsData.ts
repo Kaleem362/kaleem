@@ -44,8 +44,6 @@ export const projectsData: Project[] = [
       "Automated GitHub OAuth token synchronization to pull live commit stats"
     ],
     tags: ["React.js", "Node.js", "Express.js", "MongoDB", "TypeScript", "Tailwind CSS", "JWT", "REST API"],
-    liveUrl: "https://github.com",
-    githubUrl: "https://github.com",
     featured: true,
     metrics: [
       { label: "API Response Time", value: "<85ms" },
@@ -96,8 +94,6 @@ export const projectsData: Project[] = [
       "AI-driven product recommendations based on browsing history"
     ],
     tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Redux Toolkit", "Tailwind CSS", "Stripe API"],
-    liveUrl: "https://github.com",
-    githubUrl: "https://github.com",
     featured: true,
     metrics: [
       { label: "Checkout Speed", value: "1.2s" },
@@ -148,8 +144,6 @@ export const projectsData: Project[] = [
       "Slack and Discord notification webhooks for task status alerts"
     ],
     tags: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Tailwind CSS", "Zustand"],
-    liveUrl: "https://github.com",
-    githubUrl: "https://github.com",
     featured: true,
     metrics: [
       { label: "Board Render", value: "60 FPS" },

@@ -1,106 +1,90 @@
-import { useState } from 'react';
-import { Menu, X, Terminal, Code2 } from 'lucide-react';
-import { useScrollPosition } from '../../hooks/useScrollPosition.js';
-import { Button } from '../common/Button.js';
+﻿import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 
-const navLinks = [
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Journey', href: '#journey' },
-  { name: 'Expertise', href: '#expertise' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Education', href: '#education' },
-  { name: 'Contact', href: '#contact' },
+const links = [
+  { label: 'Work', href: '#projects' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
 ];
 
+type Theme = 'light' | 'dark';
+
 export function Navbar() {
-  const { scrolled } = useScrollPosition();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>(() =>
+    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+  );
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncSystemTheme = () => {
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'dark' || saved === 'light') return;
+      } catch {
+        // The system setting is still available when storage is restricted.
+      }
+      const nextTheme = preference.matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = nextTheme;
+      setTheme(nextTheme);
+    };
+
+    preference.addEventListener('change', syncSystemTheme);
+    return () => preference.removeEventListener('change', syncSystemTheme);
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem('portfolio-theme', nextTheme);
+    } catch {
+      // The theme remains active for the current page.
+    }
+  }
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#09090b]/90 backdrop-blur-md border-b border-zinc-800/80 py-3 shadow-lg shadow-black/40'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        <a href="#hero" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 p-0.5 shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-[#09090b] rounded-[10px] flex items-center justify-center">
-              <Code2 className="w-5 h-5 text-cyan-400 group-hover:text-cyan-300 transition-colors" />
-            </div>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-syne font-bold text-lg text-white tracking-wide flex items-center gap-1.5">
-              Kaleem Ullah
-              <span className="text-cyan-400 font-mono text-xs font-normal border border-cyan-500/30 rounded px-1.5 py-0.2 bg-cyan-500/10">MERN</span>
-            </span>
-            <span className="text-[11px] font-mono text-zinc-400 -mt-0.5">CS Graduate & Engineer</span>
-          </div>
+    <header className="site-header">
+      <div className="site-shell nav-inner">
+        <a href="#hero" className="wordmark">
+          <span className="brand-mark" aria-hidden="true">K</span>
+          Kaleem Ullah<span className="wordmark-dot" aria-hidden="true">.</span>
         </a>
-
-        <nav className="hidden lg:flex items-center gap-1 bg-zinc-900/60 p-1.5 rounded-full border border-zinc-800/80 backdrop-blur-md">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/80 transition-all duration-200"
-            >
-              {link.name}
-            </a>
-          ))}
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
         </nav>
-
-        <div className="hidden sm:flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            href="#contact"
-            icon={<Terminal className="w-3.5 h-3.5" />}
-          >
-            Hire Me
-          </Button>
-        </div>
-
-        <div className="lg:hidden flex items-center">
+        <div className="nav-actions">
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/80 focus:outline-none"
-            aria-label="Toggle Navigation"
+            type="button"
+            className="icon-button"
+            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            onClick={toggleTheme}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {theme === 'light' ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+          </button>
+          <a className="nav-contact" href="#contact">Let’s talk <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <button
+            type="button"
+            className="icon-button menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
           </button>
         </div>
       </div>
-
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0e0e11] border-b border-zinc-800 px-4 pt-3 pb-6 mt-2 shadow-2xl space-y-2">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
-            >
-              {link.name}
-            </a>
+      <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen}>
+        <div className="site-shell">
+          {[...links, { label: 'Contact', href: '#contact' }].map(({ label, href }) => (
+            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
-          <div className="pt-2">
-            <Button
-              variant="primary"
-              size="md"
-              href="#contact"
-              className="w-full justify-center"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Contact Me
-            </Button>
-          </div>
         </div>
-      )}
+      </nav>
     </header>
   );
 }

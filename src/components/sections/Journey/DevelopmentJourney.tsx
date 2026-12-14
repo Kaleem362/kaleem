@@ -5,12 +5,11 @@ import { TimelineMilestone } from './TimelineMilestone.js';
 
 export function DevelopmentJourney() {
   return (
-    <section id="journey" className="py-24 bg-[#0c0d11] relative">
+    <section id="journey" className="content-section section-tint">
       <Container>
         <SectionHeader
-          badge="Evolutionary Path"
-          title="From Computer Science to Full-Stack MERN"
-          subtitle="A structured, deliberate progression from algorithmic theory to high-performance cloud web systems."
+          badge="Journey"
+          title="From computer science to full-stack development"
         />
 
         <div className="max-w-3xl mx-auto">

@@ -1,98 +1,47 @@
-import { useState, type FormEvent } from 'react';
-import { Send, CheckCircle2 } from 'lucide-react';
+﻿import { useState, type FormEvent } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { portfolioData } from '../../../data/portfolioData.js';
 import { Button } from '../../common/Button.js';
 
+const fields = [
+  { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name' },
+  { name: 'email', label: 'Your email', type: 'email', autoComplete: 'email' },
+  { name: 'subject', label: 'Subject', type: 'text', autoComplete: 'off' },
+];
+
+const inputStyle = 'block w-full rounded-lg bg-surface border border-line-strong p-3 text-ink text-sm';
+
 export function ContactForm() {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [draftRequested, setDraftRequested] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setStatus('submitting');
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(String(data.get('subject')));
+    const body = encodeURIComponent(`${data.get('message')}\r\n\r\nFrom ${data.get('name')}\r\n${data.get('email')}`);
 
-    setTimeout(() => {
-      setStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 1000);
-  };
+    window.location.href = `mailto:${portfolioData.email}?subject=${subject}&body=${body}`;
+    setDraftRequested(true);
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 font-sans">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-mono text-zinc-400 mb-1.5 uppercase">
-            Your Name *
+        {fields.map(({ name, label, type, autoComplete }) => (
+          <label key={name} className={name === 'subject' ? 'sm:col-span-2' : ''}>
+            <span className="block text-sm font-bold text-copy mb-1.5">{label}</span>
+            <input className={inputStyle} name={name} type={type} autoComplete={autoComplete} required />
           </label>
-          <input
-            type="text"
-            required
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="John Doe"
-            className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors text-sm"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-mono text-zinc-400 mb-1.5 uppercase">
-            Email Address *
-          </label>
-          <input
-            type="email"
-            required
-            value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            placeholder="john@company.com"
-            className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors text-sm"
-          />
-        </div>
+        ))}
       </div>
-
-      <div>
-        <label className="block text-xs font-mono text-zinc-400 mb-1.5 uppercase">
-          Subject *
-        </label>
-        <input
-          type="text"
-          required
-          value={formData.subject}
-          onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-          placeholder="MERN Stack Role / Project Inquiry"
-          className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors text-sm"
-        />
-      </div>
-
-      <div>
-        <label className="block text-xs font-mono text-zinc-400 mb-1.5 uppercase">
-          Message *
-        </label>
-        <textarea
-          required
-          rows={4}
-          value={formData.message}
-          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          placeholder="Describe your technical requirements, team needs, or project scope..."
-          className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors text-sm resize-none"
-        />
-      </div>
-
-      {status === 'success' && (
-        <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
-          <span>Message recorded! I will respond to your email within 24 hours.</span>
-        </div>
-      )}
-
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        disabled={status === 'submitting'}
-        className="w-full justify-center"
-        icon={<Send className="w-4 h-4" />}
-      >
-        {status === 'submitting' ? 'Transmitting Message...' : 'Send Message'}
-      </Button>
+      <label className="block">
+        <span className="block text-sm font-bold text-copy mb-1.5">Message</span>
+        <textarea className={inputStyle} name="message" rows={4} required />
+      </label>
+      <Button type="submit" iconRight={<ArrowUpRight size={16} aria-hidden="true" />}>Open email draft</Button>
+      <p className="text-sm text-muted" role="status">
+        {draftRequested ? `If your email app didn’t open, you can write to ${portfolioData.email}.` : 'Opens your email app with your message ready to send.'}
+      </p>
     </form>
   );
 }

@@ -12,26 +12,27 @@ export function TechStack() {
     : skillsCategories.filter(c => c.title.toLowerCase().includes(selectedFilter.toLowerCase()));
 
   return (
-    <section id="skills" className="py-24 bg-[#0c0d11] relative">
+    <section id="skills" className="content-section section-tint">
       <Container>
         <SectionHeader
-          badge="Technical Stack"
-          title="Skills & Engineering Proficiencies"
-          subtitle="From low-level data structures to high-performance React frontends and Node.js microservices."
+          badge="Toolkit"
+          title="Skills and technologies"
+          subtitle="Explore the tools I use across the frontend, backend, and database."
         />
 
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        <div className="flex flex-wrap gap-2 mb-12">
           {['all', 'Frontend', 'Backend', 'Database', 'CS Fundamentals'].map((filter) => (
             <button
               key={filter}
               onClick={() => setSelectedFilter(filter === 'CS Fundamentals' ? 'CS' : filter)}
+              aria-pressed={selectedFilter === filter || (filter === 'CS Fundamentals' && selectedFilter === 'CS')}
               className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
                 (selectedFilter === filter || (filter === 'CS Fundamentals' && selectedFilter === 'CS'))
-                  ? 'bg-cyan-500 text-black font-bold shadow-md shadow-cyan-500/20'
-                  : 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700'
+                  ? 'bg-action text-on-action font-bold shadow-md shadow-accent/20'
+                  : 'bg-surface text-muted border border-line hover:text-ink hover:border-line-strong'
               }`}
             >
-              {filter}
+              {filter === 'all' ? 'All skills' : filter}
             </button>
           ))}
         </div>

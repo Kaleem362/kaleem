@@ -9,24 +9,26 @@ import { TechnicalExpertise } from './components/sections/Expertise/TechnicalExp
 import { Experience } from './components/sections/Experience/Experience.js';
 import { Education } from './components/sections/Education/Education.js';
 import { GithubActivity } from './components/sections/Github/GithubActivity.js';
-import { LinkedInSection } from './components/sections/LinkedIn/LinkedInSection.js';
 import { Contact } from './components/sections/Contact/Contact.js';
+import { useScrollReveal } from './hooks/useScrollReveal.js';
 
 export function App() {
+  const mainRef = useScrollReveal();
+
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="min-h-screen">
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} ref={mainRef}>
         <Hero />
+        <FeaturedProjects />
         <About />
         <TechStack />
-        <FeaturedProjects />
-        <DevelopmentJourney />
         <TechnicalExpertise />
         <Experience />
+        <DevelopmentJourney />
         <Education />
         <GithubActivity />
-        <LinkedInSection />
         <Contact />
       </main>
       <Footer />

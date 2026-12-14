@@ -1,7 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem('portfolio-theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kaleem Ullah | MERN Stack Developer</title>
@@ -19,12 +29,9 @@
     <meta name="twitter:title" content="Kaleem Ullah | MERN Stack Developer" />
     <meta name="twitter:description" content="Portfolio of Kaleem Ullah, a MERN Stack Developer building modern, scalable and user-focused web applications." />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" href="/fonts/manrope-latin.woff2" type="font/woff2" crossorigin />
   </head>
-  <body class="bg-[#09090b] text-[#f4f4f5] antialiased selection:bg-sky-500/20 selection:text-sky-300">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -9,11 +9,11 @@ interface BadgeProps {
 
 export function Badge({ children, variant = 'cyan', size = 'md', className = '' }: BadgeProps) {
   const variantStyles = {
-    cyan: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20 hover:border-cyan-500/40',
-    slate: 'bg-zinc-800/80 text-zinc-300 border-zinc-700/60 hover:border-zinc-600',
-    emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:border-emerald-500/40',
-    amber: 'bg-amber-500/10 text-amber-400 border-amber-500/20 hover:border-amber-500/40',
-    purple: 'bg-purple-500/10 text-purple-400 border-purple-500/20 hover:border-purple-500/40'
+    cyan: 'bg-accent/10 text-accent border-accent/20 hover:border-accent/40',
+    slate: 'bg-raised text-copy border-line-strong hover:border-line-strong',
+    emerald: 'bg-positive/10 text-positive border-positive/20 hover:border-positive/40',
+    amber: 'bg-warning/10 text-warning border-warning/20 hover:border-warning/40',
+    purple: 'bg-violet/10 text-violet border-violet/20 hover:border-violet/40'
   };
 
   const sizeStyles = {
