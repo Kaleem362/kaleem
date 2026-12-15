@@ -1,55 +1,35 @@
-﻿import { ArrowUpRight, Columns3, MessageSquareText, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, Code2, Globe, MapPin, ShoppingBag, Smartphone } from 'lucide-react';
+import type { ReactNode } from 'react';
 import type { Project } from '../../../types/index.js';
 
-interface ProjectCardProps {
-  project: Project;
-  onOpenCaseStudy: (project: Project) => void;
-}
-
-const presentation = {
-  devpulse: {
-    category: 'Developer community',
-    Icon: MessageSquareText,
-    summary: 'A space for developers to share projects, discuss code, and collaborate on repositories.',
-  },
-  shopvibe: {
-    category: 'E-commerce',
-    Icon: ShoppingBag,
-    summary: 'An online store with product filtering, checkout, real-time inventory, and a seller dashboard.',
-  },
-  cloudsync: {
-    category: 'Team productivity',
-    Icon: Columns3,
-    summary: 'A workspace for software teams to manage tasks, plan sprints, and track milestones.',
-  },
+const categoryIcons: Record<string, ReactNode> = {
+  'Travel and tourism': <MapPin size={19} />,
+  'Affiliate catalog': <ShoppingBag size={19} />,
+  'Retail showroom': <Smartphone size={19} />,
+  'Web services': <Code2 size={19} />,
 };
 
-export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
-  const name = project.title.split(' — ')[0];
-  const details = presentation[project.id as keyof typeof presentation];
-
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="project-card" data-reveal="">
+    <article className="project-card" data-project={project.id} data-reveal="">
       <div className="project-content">
-        {details && (
-          <div className="project-heading">
-            <span className="project-icon" aria-hidden="true"><details.Icon size={19} /></span>
-            <p className="eyebrow">{details.category}</p>
-          </div>
-        )}
-        <h3>{name}</h3>
-        <p className="project-description">{details?.summary ?? project.description}</p>
-        <ul className="project-tags" aria-label="Technologies">
-          {project.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}
-        </ul>
-        <button
-          type="button"
+        <div className="project-heading">
+          <span className="project-icon" aria-hidden="true">
+            {categoryIcons[project.category] ?? <Globe size={19} />}
+          </span>
+          <p className="eyebrow">{project.category}</p>
+        </div>
+        <h3>{project.title}</h3>
+        <p className="project-description">{project.description}</p>
+        <a
+          href={project.liveUrl}
           className="project-link"
-          aria-label={`Read ${name} case study`}
-          onClick={() => onOpenCaseStudy(project)}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Visit website for ${project.title} (opens in a new tab)`}
         >
-          Read case study <ArrowUpRight size={16} aria-hidden="true" />
-        </button>
+          Visit website <span className="project-arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
+        </a>
       </div>
     </article>
   );

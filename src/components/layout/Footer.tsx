@@ -1,5 +1,6 @@
 ﻿import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { portfolioData, socialProfiles } from '../../data/portfolioData.js';
+import { BrandIcon } from '../common/Icons.js';
 
 export function Footer() {
   return (
@@ -13,9 +14,9 @@ export function Footer() {
           <p>© {new Date().getFullYear()} {portfolioData.name}</p>
         </div>
         <div className="footer-links">
-          {socialProfiles.map(({ label, href }) => (
+          {socialProfiles.map(({ label, href, brand }) => (
             <a key={label} href={href} target="_blank" rel="noreferrer">
-              {label} <ArrowUpRight size={14} aria-hidden="true" />
+              <BrandIcon brand={brand} /> {label} <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           ))}
           <a href="#hero">Back to top <ArrowUp size={14} aria-hidden="true" /></a>

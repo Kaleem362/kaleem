@@ -32,30 +32,36 @@ export function Button({
   };
 
   const sizeStyles = {
-    sm: 'text-sm min-h-9 px-3.5 rounded-lg gap-1.5',
-    md: 'text-sm px-5 py-2.5 rounded-xl gap-2',
-    lg: 'text-base px-6 py-3 rounded-xl gap-2.5'
+    sm: 'button-sm',
+    md: 'button-md',
+    lg: 'button-lg'
   };
 
-  const baseStyles = 'inline-flex items-center justify-center font-bold transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.98]';
-
-  const fullClasses = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const fullClasses = `ui-button ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const content = (
+    <>
+      {icon && <span className="button-start-icon" aria-hidden="true">{icon}</span>}
+      <span className="button-label">{children}</span>
+      {iconRight && (
+        <span className="button-end-icon" aria-hidden="true">
+          <span>{iconRight}</span>
+          <span>{iconRight}</span>
+        </span>
+      )}
+    </>
+  );
 
   if (href) {
     return (
       <a href={href} target={target} rel={rel ?? (target === '_blank' ? 'noreferrer' : undefined)} className={fullClasses}>
-        {icon && <span className="shrink-0">{icon}</span>}
-        <span>{children}</span>
-        {iconRight && <span className="shrink-0">{iconRight}</span>}
+        {content}
       </a>
     );
   }
 
   return (
-    <button className={fullClasses} {...props}>
-      {icon && <span className="shrink-0">{icon}</span>}
-      <span>{children}</span>
-      {iconRight && <span className="shrink-0">{iconRight}</span>}
+    <button type="button" className={fullClasses} {...props}>
+      {content}
     </button>
   );
 }

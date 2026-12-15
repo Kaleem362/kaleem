@@ -1,36 +1,19 @@
 export interface Project {
   id: string;
   title: string;
-  subtitle: string;
+  category: string;
   description: string;
-  problem: string;
-  architecture: string[];
-  features: string[];
-  backendDetails: {
-    endpoints: string[];
-    security: string[];
-    database: string;
-  };
-  frontendDetails: {
-    stateManagement: string;
-    styling: string;
-    keyComponents: string[];
-  };
-  challenges: string[];
-  futureImprovements: string[];
-  tags: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-  featured: boolean;
-  metrics?: { label: string; value: string }[];
+  liveUrl: string;
 }
+
+export type BrandName = 'github' | 'instagram' | 'facebook' | 'html5' | 'css' | 'javascript'
+  | 'react' | 'bootstrap' | 'tailwindcss' | 'firebase' | 'php' | 'mysql'
+  | 'git' | 'linux' | 'python' | 'express' | 'nodedotjs';
 
 export interface SkillItem {
   name: string;
-  level: number;
-  category: 'frontend' | 'backend' | 'database' | 'tools' | 'cs-fundamentals';
-  icon?: string;
   description: string;
+  brands?: BrandName[];
 }
 
 export interface SkillCategory {
@@ -39,39 +22,27 @@ export interface SkillCategory {
 }
 
 export interface JourneyMilestone {
-  phase: string;
   period: string;
   title: string;
-  subtitle: string;
   description: string;
-  keyLearnings: string[];
-  technologies: string[];
-  highlight: string;
-}
-
-export interface TechnicalExpertisePillar {
-  title: string;
-  subtitle: string;
-  description: string;
-  bullets: string[];
-  icon: string;
 }
 
 export interface ExperienceItem {
   role: string;
-  company: string;
+  institution?: string;
+  location: string;
   period: string;
-  type: string;
   description: string;
-  achievements: string[];
+  responsibilities: string[];
   technologies: string[];
 }
 
 export interface EducationItem {
   degree: string;
   institution: string;
+  institutionUrl?: string;
+  location: string;
   period: string;
-  description: string;
-  highlights: string[];
-  coreSubjects: string[];
+  description?: string;
+  programUrl?: string;
 }

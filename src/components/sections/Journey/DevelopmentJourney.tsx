@@ -9,17 +9,17 @@ export function DevelopmentJourney() {
       <Container>
         <SectionHeader
           badge="Journey"
-          title="From computer science to full-stack development"
+          title="From computer science to web development and teaching"
         />
 
-        <div className="max-w-3xl mx-auto">
+        <ol className="max-w-3xl mx-auto">
           {journeyMilestones.map((milestone) => (
             <TimelineMilestone
               key={milestone.title}
               milestone={milestone}
             />
           ))}
-        </div>
+        </ol>
       </Container>
     </section>
   );

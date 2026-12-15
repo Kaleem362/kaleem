@@ -2,30 +2,44 @@ import type { ExperienceItem } from '../types/index.js';
 
 export const experienceItems: ExperienceItem[] = [
   {
-    role: "Full Stack MERN Developer",
-    company: "Software House Projects & Autonomous Engineering",
-    period: "2023 - Present",
-    type: "Professional Experience",
-    description: "Architecting full-stack web applications for commercial clients and modern SaaS platforms. Leading the lifecycle from initial database schema modeling to deployment-ready frontend user interfaces.",
-    achievements: [
-      "Engineered high-performance REST APIs handling multi-tenant data structures with sub-100ms response times",
-      "Created reusable React UI component libraries that reduced feature delivery time by 35%",
-      "Implemented secure JWT authentication flows with role-based permission gates across 4 production apps",
-      "Optimized MongoDB query plans, reducing analytical dashboard aggregation latency by 60%"
+    role: "Computer Science Lecturer & Administrative Assistant",
+    institution: "Al-Azhar Educational Institute",
+    location: "Panr, Mingora, Swat",
+    period: "May 2026 – September 2026",
+    description: "Taught Computer Science to Intermediate (ICS) students and supported the institute’s day-to-day administration.",
+    responsibilities: [
+      "Delivered lectures and practical computer lab sessions aligned with the board curriculum.",
+      "Prepared assignments, quizzes, and term exams to assess student progress.",
+      "Maintained attendance and student records and helped coordinate academic and exam schedules.",
+      "Handled data entry, digital filing, reports, and official correspondence.",
     ],
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "TypeScript", "Tailwind CSS", "Git"]
+    technologies: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"],
   },
   {
-    role: "Frontend React Developer",
-    company: "Client Web Solutions & Freelance",
-    period: "2022 - 2023",
-    type: "Contract & Client Delivery",
-    description: "Focused on building responsive, pixel-perfect user interfaces, dashboard portals, and interactive customer-facing web platforms.",
-    achievements: [
-      "Delivered responsive web applications compatible across all modern browser engines and screen viewports",
-      "Integrated third-party RESTful APIs, payment workflows, and real-time state management systems",
-      "Achieved 95+ Google Lighthouse scores across Performance, Accessibility, and Best Practices"
+    role: "Computer Science Lecturer, KPO & Section Head",
+    institution: "DAWN School and College System",
+    location: "Mingora, Swat",
+    period: "May 2025 – May 2026",
+    description: "Taught Intermediate Computer Science and progressed from Key Punch Operator (KPO) to Section Head.",
+    responsibilities: [
+      "Taught board-aligned Computer Science lessons and ran practical lab sessions.",
+      "Prepared assessments, midterm exams, and lab manuals and tracked student performance.",
+      "Coordinated faculty and supervised student attendance, discipline, and daily section activities.",
+      "Maintained enrollment records, examination results, and departmental documents.",
     ],
-    technologies: ["React.js", "JavaScript (ES6+)", "Tailwind CSS", "Redux", "REST APIs", "Vite"]
-  }
+    technologies: ["Microsoft Word", "Microsoft Excel", "College management software"],
+  },
+  {
+    role: "Web Developer Intern",
+    institution: "Ford9 Solutions (Pvt.) Limited",
+    location: "Mingora, Swat",
+    period: "19 July 2024 – 28 February 2025",
+    description: "Completed a web development internship and contributed to projects with the Ford9 Solutions web development team.",
+    responsibilities: [
+      "Worked on development tasks involving HTML, CSS, JavaScript, React, and React Native.",
+      "Contributed to tasks using Express.js and Node.js.",
+      "Coordinated with teammates and supervisors to meet project deadlines.",
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "React", "React Native", "Express.js", "Node.js"],
+  },
 ];

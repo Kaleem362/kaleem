@@ -1,24 +1,36 @@
 import type { EducationItem } from '../types/index.js';
 
+export const currentEducation = {
+  degree: "Master’s in Computer Engineering",
+  institution: "Beykoz University",
+  institutionUrl: "https://www.beykoz.edu.tr/",
+  location: "Istanbul, Turkey",
+  period: "February 2026 – Present",
+  programUrl: "https://www.beykoz.edu.tr/icerik/3047-computer-engineering-withwithout-thesis",
+} satisfies EducationItem;
+
 export const educationItems: EducationItem[] = [
+  currentEducation,
   {
-    degree: "Bachelor of Science in Computer Science (BS CS)",
-    institution: "Recognized University / Academic Institution",
-    period: "4-Year Degree Program",
-    description: "Comprehensive university education covering core theoretical computer science, software engineering principles, advanced mathematics, and modern system architectures.",
-    highlights: [
-      "Strong academic foundation in Data Structures, Algorithms, and Analysis of Complexity",
-      "Database Systems: Relational schema design, SQL normalization, indexing, and ACID transaction models",
-      "Object-Oriented Analysis and Design (OOAD) using modern design patterns",
-      "Operating Systems & Networking: Process management, concurrency, TCP/IP, and client-server protocols"
-    ],
-    coreSubjects: [
-      "Data Structures & Algorithms",
-      "Database Management Systems (DBMS)",
-      "Object-Oriented Programming (OOP)",
-      "Software Engineering & Architecture",
-      "Operating Systems & Concurrency",
-      "Computer Networks & Web Technologies"
-    ]
-  }
+    degree: "BS in Computer Science",
+    institution: "University of Malakand",
+    institutionUrl: "https://www.uom.edu.pk/",
+    location: "Chakdara, Lower Dir, Pakistan",
+    period: "October 2020 – July 2024",
+    description: "CGPA 3.38/4.00. Completed a supervised undergraduate thesis.",
+  },
+  {
+    degree: "FSc Pre-Medical",
+    institution: "Government Degree College, Mingora",
+    institutionUrl: "https://www.facebook.com/gdcmingoraswatofficial/",
+    location: "Mingora, Swat, Pakistan",
+    period: "August 2017 – June 2018",
+  },
+  {
+    degree: "Matriculation",
+    institution: "Khpal Kor Model School & College",
+    institutionUrl: "https://khpalkor.org/",
+    location: "Mingora, Swat, Pakistan",
+    period: "January 2015 – March 2016",
+  },
 ];

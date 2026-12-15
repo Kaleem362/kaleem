@@ -1,38 +1,46 @@
+import { BookOpen, Code2, Cpu, Database, FileText, Layers, Palette, Presentation, ShieldCheck } from 'lucide-react';
+import { BrandIcon } from '../../common/Icons.js';
 import type { SkillCategory } from '../../../types/index.js';
 
-interface SkillCardProps {
-  category: SkillCategory;
-}
+const categoryIcons = {
+  'Web development': <Code2 size={19} />,
+  'Data & development tools': <Database size={19} />,
+  'Systems fundamentals': <Cpu size={19} />,
+  'Teaching & design tools': <BookOpen size={19} />,
+} as const;
 
-export function SkillCard({ category }: SkillCardProps) {
+const topicIcons = {
+  'Cybersecurity awareness': <ShieldCheck size={16} />,
+  'Computer Science instruction': <Presentation size={16} />,
+  'Microsoft Office': <FileText size={16} />,
+  'Adobe Illustrator & Photoshop': <Palette size={16} />,
+} as const;
+
+export function SkillCard({ category }: { category: SkillCategory }) {
   return (
-    <div className="rounded-2xl bg-surface border border-line p-6 backdrop-blur-md hover:border-line-strong transition-all duration-300">
-      <h3 className="text-lg font-bold text-ink font-display mb-4 pb-2 border-b border-line flex items-center justify-between">
-        <span>{category.title}</span>
-        <span className="text-xs font-mono text-accent">{category.skills.length} skills</span>
+    <article className="rounded-2xl bg-surface border border-line p-6" data-reveal="">
+      <h3 className="flex items-center gap-2.5 text-lg font-bold text-ink font-display mb-4 pb-2 border-b border-line">
+        <span className="text-accent shrink-0" aria-hidden="true">
+          {categoryIcons[category.title as keyof typeof categoryIcons] ?? <Layers size={19} />}
+        </span>
+        {category.title}
       </h3>
-
-      <div className="space-y-4">
+      <ul className="space-y-4">
         {category.skills.map((skill) => (
-          <div key={skill.name} className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-ink font-semibold">{skill.name}</span>
-              <span className="text-accent">{skill.level}%</span>
-            </div>
-
-            <div className="w-full h-1.5 bg-raised rounded-full overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-all duration-500"
-                style={{ width: `${skill.level}%` }}
-              />
-            </div>
-
-            <p className="text-[11px] text-muted leading-tight font-sans">
-              {skill.description}
+          <li key={skill.name}>
+            <p className="flex flex-wrap items-center gap-1.5 text-sm text-ink font-semibold">
+              {skill.brands?.map((brand) => <BrandIcon key={brand} brand={brand} size={15} />)}
+              {!skill.brands && (
+                <span className="text-accent shrink-0" aria-hidden="true">
+                  {topicIcons[skill.name as keyof typeof topicIcons] ?? <Layers size={16} />}
+                </span>
+              )}
+              <span>{skill.name}</span>
             </p>
-          </div>
+            <p className="mt-1 text-sm text-muted">{skill.description}</p>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </article>
   );
 }

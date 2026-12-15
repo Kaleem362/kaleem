@@ -4,43 +4,39 @@ import { Container } from '../../common/Container.js';
 import { SectionHeader } from '../../common/SectionHeader.js';
 import { SkillCard } from './SkillCard.js';
 
-export function TechStack() {
-  const [selectedFilter, setSelectedFilter] = useState<string>('all');
+const filters = ['All skills', ...skillsCategories.map(({ title }) => title)];
 
-  const filteredCategories = selectedFilter === 'all'
+export function TechStack() {
+  const [selectedFilter, setSelectedFilter] = useState(filters[0]);
+  const filteredCategories = selectedFilter === filters[0]
     ? skillsCategories
-    : skillsCategories.filter(c => c.title.toLowerCase().includes(selectedFilter.toLowerCase()));
+    : skillsCategories.filter(({ title }) => title === selectedFilter);
 
   return (
     <section id="skills" className="content-section section-tint">
       <Container>
-        <SectionHeader
-          badge="Toolkit"
-          title="Skills and technologies"
-          subtitle="Explore the tools I use across the frontend, backend, and database."
-        />
+        <SectionHeader title="Skills and tools" />
 
-        <div className="flex flex-wrap gap-2 mb-12">
-          {['all', 'Frontend', 'Backend', 'Database', 'CS Fundamentals'].map((filter) => (
+        <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter skills">
+          {filters.map((filter) => (
             <button
               key={filter}
-              onClick={() => setSelectedFilter(filter === 'CS Fundamentals' ? 'CS' : filter)}
-              aria-pressed={selectedFilter === filter || (filter === 'CS Fundamentals' && selectedFilter === 'CS')}
-              className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
-                (selectedFilter === filter || (filter === 'CS Fundamentals' && selectedFilter === 'CS'))
-                  ? 'bg-action text-on-action font-bold shadow-md shadow-accent/20'
-                  : 'bg-surface text-muted border border-line hover:text-ink hover:border-line-strong'
+              type="button"
+              onClick={() => setSelectedFilter(filter)}
+              aria-pressed={selectedFilter === filter}
+              className={`px-4 py-1.5 rounded-full text-xs font-mono transition-colors border ${
+                selectedFilter === filter
+                  ? 'border-action bg-action text-on-action font-bold'
+                  : 'bg-surface text-muted border-line hover:text-ink hover:border-line-strong'
               }`}
             >
-              {filter === 'all' ? 'All skills' : filter}
+              {filter}
             </button>
           ))}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredCategories.map((category) => (
-            <SkillCard key={category.title} category={category} />
-          ))}
+          {filteredCategories.map((category) => <SkillCard key={category.title} category={category} />)}
         </div>
       </Container>
     </section>
