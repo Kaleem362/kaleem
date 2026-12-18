@@ -1,4 +1,4 @@
-﻿import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
+﻿import { ArrowDown, ArrowUpRight, FileText, MapPin } from 'lucide-react';
 import { portfolioData, socialProfiles } from '../../../data/portfolioData.js';
 import { Button } from '../../common/Button.js';
 import { BrandIcon } from '../../common/Icons.js';
@@ -20,6 +20,7 @@ export function Hero() {
             <div className="hero-actions">
               <Button href="#projects" size="lg" className="button-direction-down" iconRight={<ArrowDown size={16} aria-hidden="true" />}>View work</Button>
               <Button href="#contact" size="lg" variant="secondary" iconRight={<ArrowUpRight size={16} aria-hidden="true" />}>Get in touch</Button>
+              <Button href="/kaleem-ullah-resume.pdf" target="_blank" size="lg" variant="outline" iconRight={<FileText size={16} aria-hidden="true" />}>View Résumé</Button>
             </div>
             <div className="hero-meta">
               <span><MapPin size={16} className="shrink-0" aria-hidden="true" /> {portfolioData.location} · Open to remote</span>

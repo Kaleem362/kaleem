@@ -12,14 +12,11 @@
     background: var(--raised);
   }
 
-  .mobile-nav .site-shell { padding-block: .45rem .7rem; }
-  .mobile-nav a { padding-inline: .7rem; border-radius: 7px; }
-
   .ui-button {
     --button-fill: var(--surface);
     --button-hover: var(--raised);
     --button-ink: var(--ink);
-    --button-border: var(--line-strong);
+    --button-border: var(--control-line);
     --button-icon: var(--raised);
     --arrow-x: 135%;
     --arrow-y: -135%;
@@ -82,7 +79,13 @@
 
   .ui-button:not(:disabled):is(:hover, :focus-visible)::before { opacity: 1; }
   .ui-button:not(.button-primary):is(:hover, :focus-visible) { border-color: var(--accent); }
-  .ui-button:disabled { opacity: .52; cursor: not-allowed; }
+  .ui-button:disabled {
+    --button-fill: var(--raised);
+    --button-ink: var(--muted);
+    --button-border: var(--control-line);
+    --button-icon: var(--hover);
+    cursor: not-allowed;
+  }
 
   .project-card {
     --project-tone: var(--accent);

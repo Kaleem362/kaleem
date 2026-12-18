@@ -27,7 +27,7 @@ export function TechStack() {
               className={`px-4 py-1.5 rounded-full text-xs font-mono transition-colors border ${
                 selectedFilter === filter
                   ? 'border-action bg-action text-on-action font-bold'
-                  : 'bg-surface text-muted border-line hover:text-ink hover:border-line-strong'
+                  : 'bg-surface text-muted border-control-line hover:text-ink hover:border-accent'
               }`}
             >
               {filter}
