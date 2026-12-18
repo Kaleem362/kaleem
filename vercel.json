@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/projects/the-swat-tours",
+      "destination": "/projects/the-swat-tours.html"
+    },
+    {
+      "source": "/projects/affiliate-picks",
+      "destination": "/projects/affiliate-picks.html"
+    },
+    {
+      "source": "/projects/noman-mobile-zone",
+      "destination": "/projects/noman-mobile-zone.html"
+    },
+    {
+      "source": "/projects/matrix-web-solutions",
+      "destination": "/projects/matrix-web-solutions.html"
+    }
+  ]
+}

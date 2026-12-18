@@ -1,9 +1,20 @@
+export type CaseStudyIcon = 'layout' | 'list' | 'message' | 'calendar' | 'phone' | 'tag';
+
 export interface Project {
   id: string;
   title: string;
   category: string;
   description: string;
   liveUrl: string;
+  screenshot?: { file: string; width: number; height: number };
+  featured?: boolean;
+  caseStudy?: {
+    path: string;
+    description: string;
+    previews: { device: 'Desktop' | 'Mobile'; file: string; width: number; height: number }[];
+    sections: { title: string; description: string; icon: CaseStudyIcon }[];
+    contribution?: { role: string; features: string[] };
+  };
 }
 
 export type BrandName = 'github' | 'instagram' | 'facebook' | 'html5' | 'css' | 'javascript'
@@ -24,7 +35,7 @@ export interface SkillCategory {
 export interface JourneyMilestone {
   period: string;
   title: string;
-  description: string;
+  href: '#education' | '#experience';
 }
 
 export interface ExperienceItem {
@@ -32,7 +43,6 @@ export interface ExperienceItem {
   institution?: string;
   location: string;
   period: string;
-  description: string;
   responsibilities: string[];
   technologies: string[];
 }

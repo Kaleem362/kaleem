@@ -1,0 +1,72 @@
+.featured-case {
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+  border-radius: clamp(18px, 3vw, 28px);
+  background: var(--surface);
+}
+
+.featured-case-heading, .case-details { padding: clamp(1.15rem, 3.5vw, 2.5rem); }
+
+.featured-case-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+}
+
+.featured-case-heading h3 {
+  margin-top: .35rem;
+  font: 800 clamp(2rem, 4.6vw, 3.55rem)/1.1 var(--font-display);
+  letter-spacing: -.055em;
+}
+
+.case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+
+.featured-case-description {
+  max-width: 55ch;
+  margin-top: .65rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.case-previews {
+  display: grid;
+  grid-template-columns: minmax(0, 3.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(.75rem, 2.15vw, 1.65rem);
+  padding: clamp(1rem, 3vw, 2.15rem);
+  border-block: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 78% 20%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 68%),
+    var(--raised);
+}
+
+.case-preview { min-width: 0; }
+.case-previews-single { grid-template-columns: minmax(0, 1fr); }
+.case-previews-single .case-preview { width: min(100%, 958px); justify-self: center; }
+.case-preview a {
+  display: block;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--surface);
+  transition: border-color .2s;
+}
+.case-preview a:hover { border-color: var(--accent); }
+.case-preview img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.case-preview-mobile a { border-radius: 15px; }
+.case-preview-mobile img { border-radius: 11px; }
+.case-preview figcaption { margin-top: .55rem; color: var(--muted); font-size: .78rem; font-weight: 700; }
+
+.case-details { display: flex; flex-wrap: wrap; gap: 1.4rem clamp(1.4rem, 5vw, 4rem); }
+.case-details h4 { font-size: 1.05rem; font-weight: 800; }
+.case-details :is(ul, p) { display: grid; gap: .5rem; margin-top: .55rem; color: var(--copy); font-size: .9rem; line-height: 1.55; }
+.case-details li { display: flex; align-items: flex-start; gap: .55rem; }
+.case-details svg { flex: none; margin-top: .18rem; color: var(--accent); }
+
+@media (max-width: 580px) {
+  .case-previews { grid-template-columns: minmax(0, 1fr); }
+  .case-preview-mobile { width: min(76%, 14rem); justify-self: center; }
+}

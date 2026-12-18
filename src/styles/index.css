@@ -183,6 +183,8 @@
   }
 
   .icon-button { width: 42px; }
+  .theme-sun, [data-theme="dark"] .theme-moon { display: none; }
+  [data-theme="dark"] .theme-sun { display: block; }
   .nav-contact { padding-inline: .85rem; font-size: .85rem; font-weight: 700; }
   .icon-button:hover, .nav-contact:hover { background: var(--raised); border-color: var(--accent); }
   .mobile-nav, .menu-toggle { display: none; }
@@ -310,6 +312,16 @@
   }
   .project-card:hover, .project-card:focus-within { border-color: var(--accent); }
 
+  .project-screenshot {
+    display: block;
+    flex: none;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: var(--raised);
+  }
+  .project-screenshot img { display: block; width: 100%; height: auto; }
+  .project-screenshot:focus-visible { outline-offset: -4px; }
+
   .project-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-bottom: .6rem; }
   .project-heading .eyebrow { letter-spacing: .09em; }
   .project-icon {
@@ -324,7 +336,8 @@
   .project-content { display: flex; flex-direction: column; flex: 1; align-items: start; padding: clamp(1.25rem, 3.2vw, 2.1rem); }
   .project-content h3 { margin-top: .3rem; font: 800 clamp(1.5rem, 3vw, 2.05rem)/1.18 var(--font-display); letter-spacing: -.045em; }
   .project-description { max-width: 38ch; margin: .65rem 0 1.4rem; color: var(--muted); font-size: .92rem; line-height: 1.6; }
-  .project-link { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: .65rem; margin-top: auto; padding-top: .95rem; border-top: 1px solid var(--line); color: var(--accent); font-size: .9rem; font-weight: 800; }
+  .project-actions { display: flex; flex-wrap: wrap; justify-content: space-between; width: 100%; gap: .55rem .8rem; margin-top: auto; padding-top: .95rem; border-top: 1px solid var(--line); }
+  .project-link { display: inline-flex; align-items: center; gap: .35rem; color: var(--accent); font-size: .9rem; font-weight: 800; }
   .project-link:hover { text-decoration: underline; text-underline-offset: .2em; }
 
   .site-footer { border-top: 1px solid var(--line); }

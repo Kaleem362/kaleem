@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kaleemullah.dev/sitemap.xml
+Sitemap: https://kaleem.vercel.app/sitemap.xml

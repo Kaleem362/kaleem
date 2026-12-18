@@ -12,14 +12,9 @@ const links = [
 const mobileLinks = [...links, { label: 'Contact', href: '#contact', Icon: Mail }];
 const sectionIds = [...links.map(({ href }) => href.slice(1)), 'contact'];
 
-type Theme = 'light' | 'dark';
-
-export function Navbar() {
+export function Navbar({ homeHref = '' }: { homeHref?: string }) {
   const activeSection = useActiveSection(sectionIds, 145);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>(() =>
-    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
-  );
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-color-scheme: dark)');
@@ -32,7 +27,6 @@ export function Navbar() {
       }
       const nextTheme = preference.matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = nextTheme;
-      setTheme(nextTheme);
     };
 
     preference.addEventListener('change', syncSystemTheme);
@@ -40,9 +34,8 @@ export function Navbar() {
   }, []);
 
   function toggleTheme() {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = nextTheme;
-    setTheme(nextTheme);
     try {
       localStorage.setItem('portfolio-theme', nextTheme);
     } catch {
@@ -53,13 +46,13 @@ export function Navbar() {
   return (
     <header className="site-header">
       <div className="site-shell nav-inner">
-        <a href="#hero" className="wordmark">
+        <a href={homeHref || '#hero'} className="wordmark">
           <span className="brand-mark" aria-hidden="true">K</span>
           Kaleem Ullah<span className="wordmark-dot" aria-hidden="true">.</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(({ label, href, Icon }) => (
-            <a key={href} href={href} aria-current={href === `#${activeSection}` ? 'location' : undefined}>
+            <a key={href} href={homeHref + href} aria-current={!homeHref && href === `#${activeSection}` ? 'location' : undefined}>
               <Icon className="nav-link-icon" size={15} aria-hidden="true" /> {label}
             </a>
           ))}
@@ -68,13 +61,14 @@ export function Navbar() {
           <button
             type="button"
             className="icon-button"
-            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
             onClick={toggleTheme}
           >
-            {theme === 'light' ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+            <Moon className="theme-moon" size={18} aria-hidden="true" />
+            <Sun className="theme-sun" size={18} aria-hidden="true" />
           </button>
-          <a className="nav-contact" href="#contact" aria-current={activeSection === 'contact' ? 'location' : undefined}>Let’s talk <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a className="nav-contact" href={homeHref + '#contact'} aria-current={!homeHref && activeSection === 'contact' ? 'location' : undefined}>Let’s talk <ArrowUpRight size={15} aria-hidden="true" /></a>
           <button
             type="button"
             className="icon-button menu-toggle"
@@ -90,7 +84,7 @@ export function Navbar() {
       <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen}>
         <div className="site-shell">
           {mobileLinks.map(({ label, href, Icon }) => (
-            <a key={href} href={href} aria-current={href === `#${activeSection}` ? 'location' : undefined} onClick={() => setMenuOpen(false)}>
+            <a key={href} href={homeHref + href} aria-current={!homeHref && href === `#${activeSection}` ? 'location' : undefined} onClick={() => setMenuOpen(false)}>
               <Icon className="nav-link-icon" size={17} aria-hidden="true" /> {label}
             </a>
           ))}

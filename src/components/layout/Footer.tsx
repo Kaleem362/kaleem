@@ -11,7 +11,7 @@ export function Footer() {
             <span className="brand-mark" aria-hidden="true">K</span>
             Kaleem Ullah<span className="wordmark-dot" aria-hidden="true">.</span>
           </a>
-          <p>© {new Date().getFullYear()} {portfolioData.name}</p>
+          <p>© {portfolioData.name}</p>
         </div>
         <div className="footer-links">
           {socialProfiles.map(({ label, href, brand }) => (

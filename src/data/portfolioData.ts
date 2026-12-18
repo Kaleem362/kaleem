@@ -12,7 +12,7 @@ export const socialProfiles: { label: string; href: string; brand: BrandName }[]
 export const portfolioData = {
   name: "Kaleem Ullah",
   title: "MERN Stack Developer",
-  bio: "Computer Science graduate with experience building React websites, integrating Firebase, and teaching Intermediate Computer Science.",
+  bio: "I build web applications, have taught Computer Science, and am pursuing a master’s in Computer Engineering at Beykoz University.",
   location: "Mingora, Swat, KPK, Pakistan",
   postalCode: "19130",
   email: "gulkhan97115@gmail.com",

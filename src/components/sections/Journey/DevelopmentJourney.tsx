@@ -7,12 +7,9 @@ export function DevelopmentJourney() {
   return (
     <section id="journey" className="content-section section-tint">
       <Container>
-        <SectionHeader
-          badge="Journey"
-          title="From computer science to web development and teaching"
-        />
+        <SectionHeader title="Journey" />
 
-        <ol className="max-w-3xl mx-auto">
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {journeyMilestones.map((milestone) => (
             <TimelineMilestone
               key={milestone.title}

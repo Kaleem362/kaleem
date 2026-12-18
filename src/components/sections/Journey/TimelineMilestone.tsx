@@ -1,16 +1,19 @@
+import { ArrowUpRight } from 'lucide-react';
 import type { JourneyMilestone } from '../../../types/index.js';
 
 export function TimelineMilestone({ milestone }: { milestone: JourneyMilestone }) {
   return (
-    <li className="relative pl-8 sm:pl-10 pb-7 last:pb-0 group" data-reveal="">
-      <span className="absolute left-[11px] top-3 bottom-0 w-[2px] bg-line group-last:hidden" aria-hidden="true" />
-      <span className="absolute left-0 top-2 w-6 h-6 rounded-full bg-surface border-2 border-accent" aria-hidden="true" />
-
-      <div className="rounded-2xl bg-surface border border-line p-5 sm:p-7">
-        <p className="text-xs text-accent font-mono mb-2">{milestone.period}</p>
-        <h3 className="text-xl font-bold text-ink font-display">{milestone.title}</h3>
-        <p className="text-sm text-copy mt-2 leading-relaxed">{milestone.description}</p>
-      </div>
+    <li data-reveal="">
+      <a
+        href={milestone.href}
+        className="flex h-full items-start justify-between gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent"
+      >
+        <div>
+          <p className="mb-1 text-xs font-mono text-accent">{milestone.period}</p>
+          <h3 className="font-display font-bold text-ink">{milestone.title}</h3>
+        </div>
+        <ArrowUpRight size={15} className="shrink-0 text-accent mt-0.5" aria-hidden="true" />
+      </a>
     </li>
   );
 }
